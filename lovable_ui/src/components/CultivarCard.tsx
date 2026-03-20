@@ -1,0 +1,71 @@
+import { motion } from "framer-motion";
+import {
+  Radar,
+  RadarChart,
+  PolarGrid,
+  PolarAngleAxis,
+  ResponsiveContainer,
+} from "recharts";
+import GoldenSeal from "./GoldenSeal";
+
+interface CultivarCardProps {
+  name: string;
+  origin: string;
+  image: string;
+  flavorProfile: { axis: string; value: number }[];
+  price: string;
+  index: number;
+}
+
+const CultivarCard = ({
+  name,
+  origin,
+  image,
+  flavorProfile,
+  price,
+  index,
+}: CultivarCardProps) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, ease: [0.2, 0, 0, 1], delay: index * 0.15 }}
+      whileHover={{ y: -4 }}
+      className="glass-card luxury-transition group relative"
+    >
+      <GoldenSeal className="absolute -top-4 -right-4 z-10 w-20 h-20 opacity-80 group-hover:opacity-100 luxury-transition" />
+      <div className="aspect-square rounded-[8px] overflow-hidden mb-4">
+        <img
+          src={image}
+          alt={name}
+          className="h-full w-full object-cover group-hover:scale-105 luxury-transition"
+        />
+      </div>
+      <p className="text-label">{origin}</p>
+      <h3 className="font-serif text-2xl font-medium text-foreground mt-1">{name}</h3>
+      <p className="text-sm font-sans text-muted-foreground mt-1">From {price}/kg</p>
+
+      <div className="mt-4 h-48">
+        <ResponsiveContainer width="100%" height="100%">
+          <RadarChart data={flavorProfile} cx="50%" cy="50%" outerRadius="70%">
+            <PolarGrid stroke="hsl(142 28% 15% / 0.08)" />
+            <PolarAngleAxis
+              dataKey="axis"
+              tick={{ fontSize: 10, fill: "hsl(142 15% 45%)", fontFamily: "system-ui" }}
+            />
+            <Radar
+              dataKey="value"
+              stroke="hsl(40 48% 56%)"
+              fill="hsl(40 48% 56%)"
+              fillOpacity={0.2}
+              strokeWidth={1.5}
+            />
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
+    </motion.div>
+  );
+};
+
+export default CultivarCard;
